@@ -1,0 +1,16 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Plugin runtime state (daemon, logs, memory, metrics)
+.claude-flow/daemon-state.json
+.claude-flow/daemon.pid
+.claude-flow/logs/
+.claude-flow/memory/
+.claude-flow/metrics/
+.claude-flow/neural/
+.claude-flow/policy/
+.swarm/
+
+# Map outputs produced by peta_lamandau.py
+hasil_peta_lamandau/
