@@ -36,3 +36,31 @@ Tidak ada percobaan login.
 Cookie sesi tanpa `Secure`/`HttpOnly`/`SameSite` dan form login tanpa token
 CSRF adalah hal yang lazim diperbaiki; layak disampaikan saat memberi tahu
 soal uji coba.
+
+## Tambahan 16 Desember 2026 — sisi fakultas/admin
+
+Dari halaman login publik dan satu tangkapan layar pemilik (belum dari
+penelusuran halaman demi halaman).
+
+| Hal | Temuan |
+|---|---|
+| Login fakultas | `/krs/fakultas/login.php`, form `POST ../cek_oke.php` (berkas yang sama dengan mahasiswa), isian `user` dan `pass`, tanpa captcha, tanpa token |
+| Setelah login | `/krs/fakultas/menu_utama.php` |
+| Sesi habis | Dialihkan ke `login.php` dengan pesan "Sesi login anda telah habis" |
+| Cookie | `PHPSESSID` terbaca dari JavaScript halaman (tanpa `HttpOnly`) |
+| Tampilan | Tema lama (bukan AdminLTE 3 seperti login mahasiswa), menu di sisi kiri |
+
+Menu akun fakultas:
+
+- **Mahasiswa:** Status Mahasiswa, Rekapitulasi KRS, Kartu Hasil Studi,
+  Transkrip Akademik, Reset Password Mahasiswa
+- **Pengelolaan:** Pindah Kelas, Cetak Bukti Input, Cetak Absen Harian,
+  Cetak Absen & Nilai UAS, List Penawaran Mata Kuliah, Cetak Seluruh Mhs,
+  Input Asesmen RPL, Setting Pendaftaran BBTHA, Input Nilai,
+  Dosen Pengampu Mata Kuliah/Kelas PDDIKTI
+- **Yudisium & Lulusan:** Daftar Peserta, Transkrip Lulusan
+- **Konfigurasi:** Informasi Prodi, Ganti Password, Logout
+
+Belum dipetakan: alamat dan bentuk data tiap menu, dan apakah ada login dosen
+terpisah dari akun fakultas. Perlu sesi login di Chrome PC yang tersambung ke
+Claude (login di tablet tidak terbawa).

@@ -1,0 +1,16 @@
+{
+  "name": "sidang-tl-backend",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "siapkan": "node src/cli/siapkan.ts",
+    "sinkron": "node src/cli/sinkron.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.8.0"
+  }
+}
